@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Окно в Новый год</title>
+<meta name="claude:search" content="Новогодняя интерактивная открытка для жены. Замёрзшее окно протирают пальцем, за ним зимняя ночь и ёлка: каждая игрушка загорается и открывает тёплую фразу, звезда запускает салют и письмо. В мини-игре корзинкой ловят падающие подарки и выигрывают купон на желание. Romantic New Year greeting card with a frosted window, Christmas tree, fireworks and a love letter.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Onest:wght@400;600&display=swap">
+<style>
+:root{--night:#06222a;--dusk:#2f7278;--snow:#e6f2f1;--ink:#0b2b33;--gold:#ffdc92;--red:#d93a35;--hand:"Marck Script","Segoe Script",cursive}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:var(--night);color:var(--snow);font:17px/1.5 Onest,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button{font:600 17px/1.2 Onest,system-ui,sans-serif;min-height:48px;padding:12px 26px;border:0;border-radius:24px;background:var(--red);color:#fff;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#scene{position:fixed;inset:0;background:linear-gradient(#06222a,#114650 45%,#2f7278 72%)}
+#scene>*{position:absolute}
+#moon{width:64px;height:64px;border-radius:50%;right:12%;top:9%;background:#f6f3dc;box-shadow:0 0 60px 18px #f6f3dc40}
+#hills{left:0;bottom:0;width:100%;height:48%}
+#tree{left:50%;bottom:21%;height:min(56%,128vw);aspect-ratio:3/4;transform:translateX(-50%);overflow:visible}
+#fx{inset:0;width:100%;height:100%;pointer-events:none}
+.toy{cursor:pointer;outline:none}
+.toy .b{fill:#3d6a6c;transition:fill .5s}
+.toy .g{opacity:0;transition:opacity .6s}
+.toy:focus-visible .hit{stroke:var(--gold);stroke-width:2}
+.toy.on .b{fill:var(--c)}.toy.on .g{opacity:.38}
+.toy:not(.on) .b{animation:hint 2.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes hint{50%{fill:#8fbab6}}
+#star{pointer-events:none}
+#star path{fill:#3d6a6c;transition:fill .6s}
+#star.ready{pointer-events:auto}
+#star.ready path{animation:ready 1.1s ease-in-out infinite}
+#star.on path{fill:var(--gold);animation:none}
+@keyframes ready{0%,100%{fill:#6f8f86}50%{fill:#ffdc92}}
+.lamp{fill:#29585a}
+.party .lamp{fill:var(--c);animation:blink 1.6s infinite;animation-delay:var(--d)}
+@keyframes blink{50%{opacity:.25}}
+#wish{left:0;right:0;top:5%;margin:0;padding:0 20px;text-align:center;font:400 clamp(38px,11vw,68px)/1.05 var(--hand);color:#fff;text-shadow:0 2px 18px #06222a;opacity:0;transform:translateY(14px);transition:1.2s;pointer-events:none}
+.party #wish{opacity:1;transform:none}
+.party #moon{opacity:0;transition:1s}
+#say{left:0;right:0;bottom:0;height:21%;padding:0 22px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--ink)}
+#acts{display:flex;gap:10px}#acts[hidden]{display:none}#acts button{padding:12px 18px;white-space:nowrap}#play{background:#1c6a4f}
+#say p{margin:0;max-width:30em;text-wrap:balance}
+#say p.in{animation:in .7s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+</style>
+<main id="scene">
+  <div id="moon"></div>
+  <svg id="hills" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M-900 400V150Q-500 60-200 140T200 110 520 130 900 90 1700 140V400Z" fill="#6fa5a8"/>
+    <g fill="#1d5358"><path d="M505 150l16-52 16 52zM532 156l13-42 13 42zM610 146l20-66 20 66zM170 142l18-60 18 60zM90 146l14-48 14 48z"/></g>
+    <g transform="translate(-46 4)"><path d="M243 128h54v38h-54z" fill="#6b3a35"/><path d="M234 131l36-32 36 32z" fill="#f4fafa"/><path d="M284 98h9v18h-9z" fill="#53302d"/><path d="M262 139h17v15h-17z" fill="#ffdc92"/><path d="M270.500 139v15M262 146.500h17" stroke="#6b3a35" stroke-width="1.500"/></g>
+    <path d="M-900 400V215Q-400 130 60 190T480 180 1000 170 1700 210V400Z" fill="#a9cdce"/>
+    <path d="M-900 400V262Q-300 200 160 236T640 226 1700 240V400Z" fill="#e6f2f1"/>
+  </svg>
+  <svg id="tree" viewBox="0 0 300 400" role="group" aria-label="Ёлка с игрушками">
+    <ellipse cx="164" cy="378" rx="132" ry="14" fill="#a9cdce"/>
+    <path d="M138 330h24v46h-24z" fill="#5a322c"/><path d="M152 330h10v46h-10z" fill="#3f211e"/>
+    <g id="tiers"></g>
+    <g id="lamps"></g>
+    <g id="toys"></g>
+    <g id="star" class="toy" role="button" tabindex="-1" aria-label="Зажечь звезду">
+      <circle class="g" cx="150" cy="36" r="46" fill="#ffdc92"/>
+      <circle class="hit" cx="150" cy="36" r="34" fill="transparent"/>
+      <path d="M150 10l7.600 17.500 19 1.800-14.400 12.600 4.300 18.600-16.500-9.800-16.500 9.800 4.300-18.600-14.400-12.600 19-1.800z"/>
+    </g>
+  </svg>
+  <h1 id="wish"></h1>
+  <div id="say" aria-live="polite"><p id="text">Ёлка ещё спит. Коснись игрушек, и она загорится.</p><div id="acts" hidden><button id="open">Открыть письмо</button><button id="play">Мини-игра</button></div></div>
+  <canvas id="fx"></canvas>
+</main>
+
+<style>
+#glass{position:fixed;inset:0;z-index:5;transition:opacity 1.8s,transform 1.8s}
+#glass.gone{opacity:0;transform:scale(1.25);pointer-events:none}
+#frost{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#frame{position:absolute;inset:0;pointer-events:none;border:14px solid #7a4638;box-shadow:inset 0 0 0 3px #4e2a22,inset 0 10px 22px #0006}
+#frame::before{content:"";position:absolute;left:0;right:0;top:30%;height:12px;background:#7a4638;box-shadow:0 3px 0 #4e2a22}
+#frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:#fff;border-radius:60% 40% 0 0/100% 80% 0 0}
+#skip{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:#0b2b33;white-space:nowrap;font-weight:400;font-size:15px}
+</style>
+<div id="glass">
+  <canvas id="frost" role="img" aria-label="Замёрзшее окно с надписью"></canvas>
+  <div id="frame"></div>
+  <button id="skip" hidden>Растопить лёд</button>
+</div>
+
+<style>
+#letter{position:fixed;inset:0;margin:auto;width:min(480px,calc(100% - 32px));max-height:88%;overflow:auto;padding:34px 26px 26px;border:0;border-radius:4px;background:#fffdf6;color:var(--ink);box-shadow:0 24px 60px #0009;user-select:text;-webkit-user-select:text}
+#letter[open]{animation:rise .8s cubic-bezier(.2,.8,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(60px) rotate(-2deg)}}
+#letter::backdrop{background:#06222a99}
+#letter h2{margin:0 0 14px;font:400 38px/1.1 var(--hand);color:var(--red)}
+#letter p{margin:0 0 12px}
+#letter .sign{font:400 30px/1.2 var(--hand);text-align:right;margin:18px 0 20px}
+#letter button{width:100%}
+</style>
+<dialog id="letter" aria-labelledby="hi"><h2 id="hi"></h2><div id="body"></div><p class="sign" id="sign"></p><button id="close">Вернуться к ёлке</button></dialog>
+
+<style>
+#game{position:fixed;inset:0;z-index:4;background:linear-gradient(#06222a,#114650 60%,#2f7278)}
+#game[hidden],#win[hidden]{display:none}
+#field{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#top{position:absolute;left:16px;right:16px;top:14px;display:flex;align-items:center;gap:14px;pointer-events:none}
+#bar{flex:1;height:16px;border-radius:8px;background:#0b2b33;overflow:hidden}
+#fill{height:100%;width:0;border-radius:8px;background:var(--gold);transition:width .25s}
+#num{font-weight:600;font-variant-numeric:tabular-nums}
+#quit{pointer-events:auto;background:#0b2b33;padding:12px 18px;font-size:15px}
+#tip{position:absolute;left:0;right:0;top:32%;margin:0;padding:0 30px;text-align:center;font-size:19px;pointer-events:none;transition:opacity .6s;text-wrap:balance}
+#win{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:16px;background:#06222ab0}
+#ticket{width:min(340px,86vw);padding:34px 26px;text-align:center;color:var(--ink);background:radial-gradient(circle at 0 50%,#0000 15px,#fffdf6 16px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 15px,#fffdf6 16px) right/51% 100% no-repeat;animation:rise .8s cubic-bezier(.2,.8,.3,1)}
+#ticket h2{margin:0 0 10px;font:400 36px/1.1 var(--hand);color:var(--red)}
+#ticket p{margin:0}#ticket #time{margin-top:14px;font-size:15px}
+#win button{width:min(340px,86vw)}#again{background:#1c6a4f}
+</style>
+<section id="game" hidden aria-label="Мини-игра: поймай подарки">
+  <canvas id="field"></canvas>
+  <div id="top"><div id="bar"><div id="fill"></div></div><span id="num"></span><button id="quit">Выйти</button></div>
+  <p id="tip">Води пальцем и лови подарки. Звезда даёт сразу 3, а сосульки лучше пропускать.</p>
+  <div id="win" hidden><div id="ticket"><h2 id="pz"></h2><p id="pt"></p><p id="time"></p></div><button id="home">Забрать и вернуться к ёлке</button><button id="again">Сыграть ещё раз</button></div>
+</section>
+
+<script>
+{
+// ===== Тексты: меняются здесь =====
+const T={
+  glass:['Любимая,','протри','окошко'],
+  toys:[
+    'Рядом с тобой мне тепло в любую зиму.',
+    'Люблю, когда ты смеёшься. В доме сразу светлее.',
+    'Спасибо тебе за наш уют. Я всё замечаю, даже когда молчу.',
+    'Обычный вечер с тобой лучше любого праздника.',
+    'С тобой мне хочется становиться лучше.',
+    'Если под куранты загадывать желание, я снова загадаю тебя.',
+    'Мой главный подарок уже со мной. Это ты.'],
+  wish:'С Новым годом, любимая!',
+  hi:'Моя любимая жена',
+  letter:[
+    'Вот и наступил 2027 год. И первое, что мне хочется в нём сказать: спасибо, что ты у меня есть.',
+    'Спасибо за твою заботу, терпение и тепло. За то, что с тобой я чувствую себя дома, где бы мы ни были.',
+    'Пусть в этом году у тебя будет больше поводов улыбаться, больше отдыха и больше исполненных желаний. А я буду рядом и постараюсь исполнить хотя бы часть из них сам.',
+    'Я тебя очень люблю.'],
+  sign:'Твой муж',
+  prize:'Купон на одно желание',
+  prizeText:'Загадай что угодно, муж исполнит. Без срока и без отговорок.'
+};
+// ==================================
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,R=(a,b)=>a+Math.random()*(b-a);
+$('wish').textContent=T.wish;$('hi').textContent=T.hi;$('sign').textContent=T.sign;
+T.letter.forEach(t=>{const p=document.createElement('p');p.textContent=t;$('body').append(p)});
+
+// Ёлка
+const tier=(y,b,w)=>{const m=150,q=w/5;
+  const edge=`M${m} ${y}Q${m+w*.35} ${b-45} ${m+w} ${b-6}Q${m+w-q} ${b+12} ${m+w-2*q} ${b}Q${m+w-3*q} ${b+16} ${m} ${b+4}Q${m-w+3*q} ${b+16} ${m-w+2*q} ${b}Q${m-w+q} ${b+12} ${m-w} ${b-6}Q${m-w*.35} ${b-45} ${m} ${y}Z`;
+  const shade=`M${m} ${y}Q${m-w*.35} ${b-45} ${m-w} ${b-6}Q${m-w+q} ${b+12} ${m-w+2*q} ${b}Q${m-w+3*q} ${b+16} ${m-w*.1} ${b+6}Q${m-w*.3} ${b-50} ${m} ${y}Z`;
+  const snow=`M${m} ${y}Q${m+w*.35} ${b-45} ${m+w} ${b-6}Q${m+w*.62} ${b-16} ${m+w*.45} ${b-34}Q${m+w*.2} ${b-50} ${m} ${y}Z`;
+  return `<path d="${edge}" fill="#1c6a4f"/><path d="${shade}" fill="#114a3b"/><path d="${snow}" fill="#e6f2f1"/>`};
+$('tiers').innerHTML=tier(170,340,132)+tier(100,244,98)+tier(38,154,64);
+const cols=['#ff5a4f','#ffdc92','#7fe0ff','#ff9ec0','#ffffff'];
+const gar=[[100,142,196,150],[70,226,226,236],[40,322,258,326]];
+$('lamps').innerHTML=gar.map(([x,y,X,Y],k)=>{const n=7+k*3;return Array.from({length:n},(_,i)=>{const t=i/(n-1);return `<circle class="lamp" r="3.400" cx="${x+(X-x)*t}" cy="${y+(Y-y)*t+Math.sin(t*Math.PI)*12}" style="--c:${cols[i%5]};--d:${-(i%4)*.4}s"/>`}).join('')}).join('');
+const pos=[[150,112],[114,186],[178,198],[74,290],[128,260],[168,300],[224,288]];
+$('toys').innerHTML=pos.map(([x,y],i)=>{const c=['#ff5a4f','#ffdc92','#7fe0ff','#ff9ec0'][i%4];return `<g class="toy" role="button" tabindex="0" data-i="${i}" aria-label="Игрушка ${i+1}" style="--c:${c};--d:${-i*.37}s"><circle class="g" cx="${x}" cy="${y}" r="30" fill="${c}"/><path d="M${x-3.5} ${y-17}h7v6h-7z" fill="#d9c48f"/><circle class="b" cx="${x}" cy="${y}" r="12.500"/><ellipse cx="${x+4}" cy="${y-5}" rx="3" ry="4" fill="#fff" opacity=".6"/><circle class="hit" cx="${x}" cy="${y}" r="26" fill="transparent"/></g>`}).join('');
+
+// Колокольчики
+let ac;
+const bell=(f,at=0,v=.16)=>{try{ac=ac||new (window.AudioContext||webkitAudioContext)();if(ac.state==='suspended')ac.resume().catch(()=>{});
+  const t=ac.currentTime+at;[[1,1],[2.76,.35],[5.4,.12]].forEach(([m,a])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*a,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+1.8/m**.5);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+2)})}catch(e){}};
+const notes=[523,587,659,784,880,1047,1175];
+
+const say=t=>{const p=$('text');p.textContent=t;p.classList.remove('in');void p.offsetWidth;p.classList.add('in')};
+let lit=0,party=false;
+const press=(el,f)=>{el.addEventListener('click',f);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})};
+for(const el of $('toys').children)press(el,()=>{
+  const i=+el.dataset.i;bell(notes[i]);
+  if(!el.classList.contains('on')){el.classList.add('on');lit++}
+  say(T.toys[i]);
+  if(lit===pos.length&&!party){$('star').classList.add('ready');$('star').tabIndex=0;setTimeout(()=>{if(!party)say(T.toys[i]+' А теперь зажги звезду!')},2600)}
+});
+press($('star'),()=>{if(!$('star').classList.contains('ready'))return;
+  if(!party){party=true;$('star').classList.add('on');$('scene').classList.add('party');say('Эта ночь для тебя. Касайся неба, чтобы запускать салют.');$('acts').hidden=false}
+  [523,659,784,1047,784,1047,1319].forEach((f,i)=>bell(f,i*.22));
+  for(let i=0;i<7;i++)setTimeout(()=>boom(),i*420)});
+$('open').onclick=()=>{$('letter').showModal();$('letter').scrollTop=0;bell(784);bell(1047,.18)};
+$('close').onclick=()=>$('letter').close();
+$('scene').addEventListener('click',e=>{if(party&&!e.target.closest('.toy,#say')){boom(e.clientX,e.clientY);bell(notes[R(0,7)|0],0,.08)}});
+
+// Снег и салют
+const fx=$('fx'),c=fx.getContext('2d');let W,H,D;
+const size=()=>{D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;fx.width=W*D;fx.height=H*D;c.setTransform(D,0,0,D,0,0)};size();
+const flakes=Array.from({length:calm?0:70},()=>({x:Math.random(),y:Math.random(),r:R(1,3.2),s:R(.03,.09),p:R(0,6)}));
+let sparks=[];
+const boom=(x=R(W*.12,W*.88),y=R(H*.08,H*.36))=>{if(calm||sparks.length>900)return;const k=cols[R(0,5)|0],k2=cols[R(0,5)|0],n=70,v=R(130,210);
+  for(let i=0;i<n;i++){const a=i/n*6.283,u=v*(i%2?1:.6)*R(.9,1.1);sparks.push({x,y,vx:Math.cos(a)*u,vy:Math.sin(a)*u,l:1,k:i%2?k:k2})}};
+let last=0,auto=0;
+const tick=t=>{const d=Math.min((t-last)/1000,.05);last=t;c.clearRect(0,0,W,H);
+  c.fillStyle='#fff';for(const f of flakes){f.y+=f.s*d*f.r*.6;if(f.y>1.02)f.y=-.02;c.globalAlpha=.35+f.r*.17;c.beginPath();c.arc(f.x*W+Math.sin(t/1400+f.p)*12,f.y*H,f.r,0,7);c.fill()}
+  if(party&&!$('letter').open&&$('game').hidden&&t>auto){auto=t+R(1100,2400);boom()}
+  c.lineWidth=2.2;c.lineCap='round';sparks=sparks.filter(s=>s.l>0);
+  for(const s of sparks){s.l-=d*.62;const q=1-1.5*d;s.vx*=q;s.vy=s.vy*q+55*d;s.x+=s.vx*d;s.y+=s.vy*d;c.globalAlpha=Math.max(s.l,0);c.strokeStyle=s.k;c.beginPath();c.moveTo(s.x,s.y);c.lineTo(s.x-s.vx*.06,s.y-s.vy*.06);c.stroke()}
+  c.globalAlpha=1;requestAnimationFrame(tick)};
+if(!calm)requestAnimationFrame(tick);
+
+// Мини-игра
+{const GOAL=20,cv=$('field'),q=cv.getContext('2d'),box=$('game');let run=0,items=[],pops=[],n=0,bx=0,tx=0,next=0,t0=0,prev=0,key=0,w=0,h=0;
+$('pz').textContent=T.prize;$('pt').textContent=T.prizeText;
+const fit=()=>{w=innerWidth;h=innerHeight;cv.width=w*D;cv.height=h*D;q.setTransform(D,0,0,D,0,0)};
+const show=()=>{$('num').textContent=n+' из '+GOAL;$('fill').style.width=n/GOAL*100+'%'};
+const start=()=>{box.hidden=false;$('win').hidden=true;$('tip').style.opacity=1;fit();items=[];pops=[];n=0;key=0;bx=tx=w/2;show();t0=prev=performance.now();next=t0+900;setTimeout(()=>$('tip').style.opacity=0,4200);cancelAnimationFrame(run);run=requestAnimationFrame(step)};
+const stop=()=>{cancelAnimationFrame(run);box.hidden=true;$('play').focus({preventScroll:true})};
+const star=(x,y,r)=>{q.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,k=i%2?r*.45:r;q.lineTo(x+Math.cos(a)*k,y+Math.sin(a)*k)}q.closePath();q.fill()};
+const draw={
+  gift:o=>{q.fillStyle=o.k;q.fillRect(-17,-11,34,27);q.fillStyle='#0002';q.fillRect(-17,-11,12,27);q.fillStyle=o.k;q.fillRect(-20,-17,40,9);q.fillStyle=o.b;q.fillRect(-4,-17,8,33);q.strokeStyle=o.b;q.lineWidth=4;q.beginPath();q.ellipse(-8,-22,7,4.5,.5,0,7);q.stroke();q.beginPath();q.ellipse(8,-22,7,4.5,-.5,0,7);q.stroke()},
+  star:()=>{q.fillStyle='#ffdc9240';q.beginPath();q.arc(0,0,30,0,7);q.fill();q.fillStyle='#ffdc92';star(0,0,20)},
+  ice:()=>{q.fillStyle='#bfe9f5';q.beginPath();q.moveTo(-11,-26);q.quadraticCurveTo(-5,0,0,30);q.quadraticCurveTo(6,0,11,-26);q.fill();q.fillStyle='#fff';q.beginPath();q.moveTo(-7,-26);q.lineTo(-1,12);q.lineTo(-1,-26);q.fill()}};
+const basket=(x,y)=>{q.save();q.translate(x,y);q.strokeStyle='#8a5a34';q.lineWidth=6;q.beginPath();q.ellipse(0,0,38,44,0,Math.PI,0);q.stroke();
+  q.fillStyle='#b67c48';q.beginPath();q.moveTo(-48,0);q.lineTo(48,0);q.lineTo(37,44);q.quadraticCurveTo(0,52,-37,44);q.fill();
+  q.strokeStyle='#8a5a34';q.lineWidth=2.5;for(const k of[14,28])  {q.beginPath();q.moveTo(-47+k*.25,k);q.lineTo(47-k*.25,k);q.stroke()}for(let i=-2;i<3;i++){q.beginPath();q.moveTo(i*18,4);q.lineTo(i*14,46);q.stroke()}
+  q.fillStyle='#d93a35';q.beginPath();q.roundRect?q.roundRect(-52,-7,104,14,7):q.rect(-52,-7,104,14);q.fill();q.restore()};
+const step=t=>{const d=Math.min((t-prev)/1000,.05),by=h-96;prev=t;
+  if(t>next){const z=Math.random(),kind=z<.14?'star':z<.34&&n>2?'ice':'gift',c2=[['#d93a35','#ffdc92'],['#f4fafa','#d93a35'],['#7fe0ff','#ffffff'],['#ff9ec0','#d93a35']][R(0,4)|0];
+    items.push({kind,k:c2[0],b:c2[1],x:R(34,w-34),y:-40,v:h*R(.26,.34)*(1+n*.025),a:R(0,6)});next=t+R(560,860)-n*12}
+  if(key){tx=Math.max(48,Math.min(w-48,tx+key*620*d))}bx+=(tx-bx)*Math.min(1,d*18);
+  q.clearRect(0,0,w,h);
+  q.fillStyle='#fff';for(const f of flakes){q.globalAlpha=.3;q.beginPath();q.arc(f.x*w,(f.y+t*f.s/2500)%1*h,f.r,0,7);q.fill()}q.globalAlpha=1;
+  q.fillStyle='#e6f2f1';q.beginPath();q.moveTo(0,h);q.lineTo(0,h-52);q.quadraticCurveTo(w*.35,h-86,w,h-46);q.lineTo(w,h);q.fill();
+  for(const o of items){o.y+=o.v*d;q.save();q.translate(o.x,o.y);q.rotate(o.kind==='ice'?0:Math.sin(t/420+o.a)*.22);draw[o.kind](o);q.restore();
+    if(!o.done&&o.y>by-14&&o.y<by+30&&Math.abs(o.x-bx)<56){o.done=1;const v=o.kind==='star'?3:o.kind==='ice'?-2:1;n=Math.max(0,Math.min(GOAL,n+v));show();bell(v<0?220:notes[n%7],0,.12);pops.push({x:o.x,y:by-40,l:1,s:v<0?'−2':'+'+v,c:v<0?'#bfe9f5':'#ffdc92'})}}
+  items=items.filter(o=>!o.done&&o.y<h+40);basket(bx,by);
+  q.font='600 26px Onest,sans-serif';q.textAlign='center';pops=pops.filter(p=>p.l>0);for(const p of pops){p.l-=d*1.3;p.y-=60*d;q.globalAlpha=Math.max(p.l,0);q.fillStyle=p.c;q.fillText(p.s,p.x,p.y)}q.globalAlpha=1;
+  if(n>=GOAL){$('time').textContent='Все подарки собраны за '+Math.round((t-t0)/1000)+' сек.';$('tip').style.opacity=0;$('win').hidden=false;$('home').focus({preventScroll:true});[523,659,784,1047,1319].forEach((f,i)=>bell(f,i*.16));return}
+  run=requestAnimationFrame(step)};
+const aim=e=>{tx=Math.max(48,Math.min(w-48,e.clientX))};
+cv.addEventListener('pointerdown',aim);cv.addEventListener('pointermove',aim);
+addEventListener('keydown',e=>{if(box.hidden)return;if(e.key==='ArrowLeft')key=-1;if(e.key==='ArrowRight')key=1;if(e.key==='Escape')stop()});
+addEventListener('keyup',e=>{if(/^Arrow(Left|Right)$/.test(e.key))key=0});
+addEventListener('resize',()=>{if(!box.hidden){fit();tx=Math.min(tx,w-48)}});
+$('play').onclick=$('again').onclick=start;$('quit').onclick=$('home').onclick=stop;}
+
+// Иней на стекле
+const fr=$('frost'),g=fr.getContext('2d');let melted=false,touched=false,fw=0,fh=0,seen=new Set();
+const N=14;
+const fern=(x,y,a,l,n)=>{if(n<0||l<4)return;const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;g.lineWidth=.6+n*.55;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();
+  for(let i=1;i<5;i++){const t=i/5,s=l*.42*(1.1-t*.6);for(const z of[-1,1])fern(x+(X-x)*t,y+(Y-y)*t,a+z*.95,s,n-1)}};
+const freeze=()=>{fw=innerWidth;fh=innerHeight;fr.width=fw*D;fr.height=fh*D;g.setTransform(D,0,0,D,0,0);seen=new Set();
+  const q=g.createLinearGradient(0,0,fw,fh);q.addColorStop(0,'#d5eaec');q.addColorStop(.5,'#b9dadd');q.addColorStop(1,'#e2f1f1');g.fillStyle=q;g.fillRect(0,0,fw,fh);
+  g.strokeStyle='#ffffffb0';const m=Math.min(fw,fh);
+  for(let i=0;i<20;i++){const e=i%4,p=R(0,1),x=e===0?0:e===1?fw:p*fw,y=e===2?0:e===3?fh:p*fh;fern(x,y,Math.atan2(fh/2-y,fw/2-x)+R(-.7,.7),R(.22,.46)*m,3)}
+  g.fillStyle='#fff';for(let i=0;i<260;i++){g.globalAlpha=R(.2,.8);g.fillRect(R(0,fw),R(0,fh),1.6,1.6)}g.globalAlpha=1;
+  // надпись «пальцем»: прозрачная, сквозь неё видна ночь
+  const s=Math.min(fw*.19,104);g.globalCompositeOperation='destination-out';g.textAlign='center';g.textBaseline='middle';g.font=`${s}px "Marck Script","Segoe Script",cursive`;g.lineWidth=s*.045;g.lineJoin='round';g.strokeStyle=g.fillStyle='#000';
+  T.glass.forEach((w,i)=>{const y=fh*.46+i*s*1.02;g.fillText(w,fw/2,y);g.strokeText(w,fw/2,y)});
+  g.globalCompositeOperation='source-over'};
+freeze();
+if(document.fonts)document.fonts.load('60px "Marck Script"','Любимая').then(()=>{if(!touched)freeze()}).catch(()=>{});
+const melt=()=>{if(melted)return;melted=true;$('glass').classList.add('gone');bell(523);bell(784,.15);bell(1047,.3);setTimeout(()=>$('glass').remove(),1900)};
+let px,py,down=false;
+const wipe=e=>{const x=e.clientX,y=e.clientY,r=Math.max(34,Math.min(fw,fh)*.095);g.globalCompositeOperation='destination-out';g.lineCap='round';g.strokeStyle='#000';
+  for(const[w,a]of[[2.3,.25],[1.9,.5],[1.5,1]]){g.globalAlpha=a;g.lineWidth=r*w;g.beginPath();g.moveTo(px,py);g.lineTo(x+.01,y);g.stroke()}
+  g.globalAlpha=1;g.globalCompositeOperation='source-over';
+  const n=Math.ceil(Math.hypot(x-px,y-py)/12)||1,cw=fw/N,ch=fh/N;
+  for(let k=0;k<=n;k++){const u=px+(x-px)*k/n,v=py+(y-py)*k/n;for(let i=0;i<N;i++)for(let j=0;j<N;j++)if(Math.hypot((i+.5)*cw-u,(j+.5)*ch-v)<r)seen.add(i*N+j)}
+  px=x;py=y;if(seen.size>N*N*.42)melt()};
+fr.addEventListener('pointerdown',e=>{down=touched=true;px=e.clientX;py=e.clientY;try{fr.setPointerCapture(e.pointerId)}catch(_){}wipe(e)});
+fr.addEventListener('pointermove',e=>{if(down&&!melted)wipe(e)});
+for(const x of['pointerup','pointercancel'])fr.addEventListener(x,()=>down=false);
+const sk=$('skip');sk.onclick=melt;setTimeout(()=>sk.hidden=false,calm?0:9000);
+addEventListener('resize',()=>{size();if(!melted&&(innerWidth!==fw||!touched))freeze()});
+}
+</script>
+<script>
+// Telegram: на весь экран и без закрытия свайпом вниз
+{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';s.onload=()=>{const w=window.Telegram&&Telegram.WebApp;if(!w)return;const f=(v,k,...a)=>{try{if(w.isVersionAtLeast(v))w[k](...a)}catch(e){}};f('6.0','ready');f('6.0','expand');f('7.7','disableVerticalSwipes');f('6.1','setHeaderColor','#06222a');f('6.1','setBackgroundColor','#06222a')};document.body.append(s)}
+</script>
+</body>
+</html>
